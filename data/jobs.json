@@ -1,0 +1,18 @@
+[
+  {"id": 1, "title": "Junior Data Analyst", "company": "Acme Analytics", "role_family": "Data Science",
+   "required": ["Python", "SQL", "Excel", "Pandas"], "nice_to_have": ["Power BI", "Tableau", "Statistics"]},
+  {"id": 2, "title": "Data Analyst", "company": "Northwind Retail", "role_family": "Data Science",
+   "required": ["SQL", "Advanced SQL", "Power BI", "Tableau"], "nice_to_have": ["Python", "Statistics"]},
+  {"id": 3, "title": "Machine Learning Intern", "company": "Brightlabs AI", "role_family": "Data Science",
+   "required": ["Python", "Machine Learning", "Pandas", "NumPy", "Statistics"], "nice_to_have": ["Deep Learning", "Git"]},
+  {"id": 4, "title": "Python Developer Intern", "company": "Pixel Works", "role_family": "Software",
+   "required": ["Python", "Git", "SQL"], "nice_to_have": ["FastAPI", "Flask", "Docker"]},
+  {"id": 5, "title": "Business Intelligence Analyst", "company": "Globex", "role_family": "Data Science",
+   "required": ["SQL", "Power BI", "Excel", "Data Visualization"], "nice_to_have": ["Python", "Tableau"]},
+  {"id": 6, "title": "NLP Engineer Intern", "company": "Lexi Labs", "role_family": "AI",
+   "required": ["Python", "NLP", "Deep Learning", "Git"], "nice_to_have": ["LangChain", "RAG", "Docker"]},
+  {"id": 7, "title": "Backend Engineer (Python)", "company": "Stackly", "role_family": "Software",
+   "required": ["Python", "FastAPI", "SQL", "Docker", "Git"], "nice_to_have": ["AWS"]},
+  {"id": 8, "title": "Frontend Developer", "company": "Pixel Works", "role_family": "Software",
+   "required": ["JavaScript", "React", "Git"], "nice_to_have": ["Communication"]}
+]
