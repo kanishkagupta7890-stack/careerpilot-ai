@@ -1,0 +1,549 @@
+[
+ {
+  "id": 1,
+  "title": "Junior Data Analyst",
+  "company": "Acme Analytics",
+  "role_family": "Data Science",
+  "required": [
+   "Python",
+   "SQL",
+   "Excel",
+   "Pandas"
+  ],
+  "nice_to_have": [
+   "Power BI",
+   "Tableau",
+   "Statistics"
+  ]
+ },
+ {
+  "id": 2,
+  "title": "Data Analyst",
+  "company": "Northwind Retail",
+  "role_family": "Data Science",
+  "required": [
+   "SQL",
+   "Advanced SQL",
+   "Power BI",
+   "Tableau"
+  ],
+  "nice_to_have": [
+   "Python",
+   "Statistics"
+  ]
+ },
+ {
+  "id": 3,
+  "title": "Machine Learning Intern",
+  "company": "Brightlabs AI",
+  "role_family": "Data Science",
+  "required": [
+   "Python",
+   "Machine Learning",
+   "Pandas",
+   "NumPy",
+   "Statistics"
+  ],
+  "nice_to_have": [
+   "Deep Learning",
+   "Git"
+  ]
+ },
+ {
+  "id": 4,
+  "title": "Python Developer Intern",
+  "company": "Pixel Works",
+  "role_family": "Software",
+  "required": [
+   "Python",
+   "Git",
+   "SQL"
+  ],
+  "nice_to_have": [
+   "FastAPI",
+   "Flask",
+   "Docker"
+  ]
+ },
+ {
+  "id": 5,
+  "title": "Business Intelligence Analyst",
+  "company": "Globex",
+  "role_family": "Data Science",
+  "required": [
+   "SQL",
+   "Power BI",
+   "Excel",
+   "Data Visualization"
+  ],
+  "nice_to_have": [
+   "Python",
+   "Tableau"
+  ]
+ },
+ {
+  "id": 6,
+  "title": "NLP Engineer Intern",
+  "company": "Lexi Labs",
+  "role_family": "AI",
+  "required": [
+   "Python",
+   "NLP",
+   "Deep Learning",
+   "Git"
+  ],
+  "nice_to_have": [
+   "LangChain",
+   "RAG",
+   "Docker"
+  ]
+ },
+ {
+  "id": 7,
+  "title": "Backend Engineer (Python)",
+  "company": "Stackly",
+  "role_family": "Software",
+  "required": [
+   "Python",
+   "FastAPI",
+   "SQL",
+   "Docker",
+   "Git"
+  ],
+  "nice_to_have": [
+   "AWS"
+  ]
+ },
+ {
+  "id": 8,
+  "title": "Frontend Developer",
+  "company": "Pixel Works",
+  "role_family": "Web Development",
+  "required": [
+   "JavaScript",
+   "React",
+   "Git"
+  ],
+  "nice_to_have": [
+   "Communication"
+  ]
+ },
+ {
+  "id": 9,
+  "title": "Data Scientist (Entry Level)",
+  "company": "Quantix",
+  "role_family": "Data Science",
+  "required": [
+   "Python",
+   "Machine Learning",
+   "Statistics",
+   "Pandas",
+   "SQL",
+   "Feature Engineering"
+  ],
+  "nice_to_have": [
+   "Deep Learning",
+   "A/B Testing",
+   "Git"
+  ]
+ },
+ {
+  "id": 10,
+  "title": "Data Engineer Intern",
+  "company": "Streamline Data",
+  "role_family": "Data Science",
+  "required": [
+   "Python",
+   "SQL",
+   "ETL",
+   "Linux"
+  ],
+  "nice_to_have": [
+   "Airflow",
+   "Spark",
+   "Docker",
+   "AWS"
+  ]
+ },
+ {
+  "id": 11,
+  "title": "Analytics Engineer",
+  "company": "Metricly",
+  "role_family": "Data Science",
+  "required": [
+   "SQL",
+   "Advanced SQL",
+   "ETL",
+   "Git",
+   "Data Cleaning"
+  ],
+  "nice_to_have": [
+   "Python",
+   "Airflow",
+   "Power BI"
+  ]
+ },
+ {
+  "id": 12,
+  "title": "Product Analyst",
+  "company": "Shoply",
+  "role_family": "Data Science",
+  "required": [
+   "SQL",
+   "Excel",
+   "A/B Testing",
+   "Statistics",
+   "Tableau"
+  ],
+  "nice_to_have": [
+   "Python",
+   "Communication"
+  ]
+ },
+ {
+  "id": 13,
+  "title": "Business Analyst",
+  "company": "Consultly",
+  "role_family": "Data Science",
+  "required": [
+   "Excel",
+   "SQL",
+   "Power BI",
+   "Communication"
+  ],
+  "nice_to_have": [
+   "Tableau",
+   "Statistics",
+   "Teamwork"
+  ]
+ },
+ {
+  "id": 14,
+  "title": "Data Analyst Intern",
+  "company": "Insightful",
+  "role_family": "Data Science",
+  "required": [
+   "Excel",
+   "SQL",
+   "Data Cleaning",
+   "Data Visualization"
+  ],
+  "nice_to_have": [
+   "Python",
+   "Power BI"
+  ]
+ },
+ {
+  "id": 15,
+  "title": "Computer Vision Intern",
+  "company": "Visionary AI",
+  "role_family": "AI",
+  "required": [
+   "Python",
+   "Computer Vision",
+   "Deep Learning",
+   "NumPy"
+  ],
+  "nice_to_have": [
+   "Machine Learning",
+   "Docker",
+   "Git"
+  ]
+ },
+ {
+  "id": 16,
+  "title": "Generative AI Engineer",
+  "company": "PromptWorks",
+  "role_family": "AI",
+  "required": [
+   "Python",
+   "Generative AI",
+   "LangChain",
+   "RAG",
+   "Vector Databases"
+  ],
+  "nice_to_have": [
+   "FastAPI",
+   "Docker",
+   "NLP"
+  ]
+ },
+ {
+  "id": 17,
+  "title": "AI Research Intern",
+  "company": "DeepLab",
+  "role_family": "AI",
+  "required": [
+   "Python",
+   "Deep Learning",
+   "Machine Learning",
+   "Statistics",
+   "NumPy"
+  ],
+  "nice_to_have": [
+   "NLP",
+   "Computer Vision",
+   "Git"
+  ]
+ },
+ {
+  "id": 18,
+  "title": "MLOps Engineer (Junior)",
+  "company": "ShipModels",
+  "role_family": "AI",
+  "required": [
+   "Python",
+   "MLOps",
+   "Docker",
+   "Git",
+   "CI/CD"
+  ],
+  "nice_to_have": [
+   "Kubernetes",
+   "AWS",
+   "FastAPI"
+  ]
+ },
+ {
+  "id": 19,
+  "title": "Machine Learning Engineer",
+  "company": "Neuronix",
+  "role_family": "AI",
+  "required": [
+   "Python",
+   "Machine Learning",
+   "Deep Learning",
+   "Docker",
+   "Git"
+  ],
+  "nice_to_have": [
+   "MLOps",
+   "AWS",
+   "FastAPI"
+  ]
+ },
+ {
+  "id": 20,
+  "title": "Conversational AI Developer",
+  "company": "ChatLeaf",
+  "role_family": "AI",
+  "required": [
+   "Python",
+   "NLP",
+   "Generative AI",
+   "REST APIs"
+  ],
+  "nice_to_have": [
+   "LangChain",
+   "Flask",
+   "Docker"
+  ]
+ },
+ {
+  "id": 21,
+  "title": "Java Developer",
+  "company": "Enterprise Soft",
+  "role_family": "Software",
+  "required": [
+   "Java",
+   "OOP",
+   "SQL",
+   "Data Structures & Algorithms",
+   "Git"
+  ],
+  "nice_to_have": [
+   "Docker",
+   "Agile",
+   "REST APIs"
+  ]
+ },
+ {
+  "id": 22,
+  "title": "Software Engineer (Fresher)",
+  "company": "CodeCraft",
+  "role_family": "Software",
+  "required": [
+   "Data Structures & Algorithms",
+   "OOP",
+   "Git",
+   "SQL"
+  ],
+  "nice_to_have": [
+   "Python",
+   "Java",
+   "Agile",
+   "Teamwork"
+  ]
+ },
+ {
+  "id": 23,
+  "title": "C++ Developer",
+  "company": "LowLevel Labs",
+  "role_family": "Software",
+  "required": [
+   "C++",
+   "Data Structures & Algorithms",
+   "OOP",
+   "Linux"
+  ],
+  "nice_to_have": [
+   "Git",
+   "Agile"
+  ]
+ },
+ {
+  "id": 24,
+  "title": ".NET Developer",
+  "company": "Contoso Tech",
+  "role_family": "Software",
+  "required": [
+   "C#",
+   "OOP",
+   "SQL",
+   "REST APIs"
+  ],
+  "nice_to_have": [
+   "Azure",
+   "Git",
+   "Agile"
+  ]
+ },
+ {
+  "id": 25,
+  "title": "QA Automation Engineer",
+  "company": "TestFlow",
+  "role_family": "Software",
+  "required": [
+   "Python",
+   "Git",
+   "SQL",
+   "Agile"
+  ],
+  "nice_to_have": [
+   "CI/CD",
+   "Docker",
+   "REST APIs"
+  ]
+ },
+ {
+  "id": 26,
+  "title": "Full Stack Developer",
+  "company": "Webify",
+  "role_family": "Web Development",
+  "required": [
+   "JavaScript",
+   "React",
+   "Node.js",
+   "MongoDB",
+   "Git"
+  ],
+  "nice_to_have": [
+   "TypeScript",
+   "Docker",
+   "REST APIs"
+  ]
+ },
+ {
+  "id": 27,
+  "title": "Frontend Developer (React)",
+  "company": "Pixel Works",
+  "role_family": "Web Development",
+  "required": [
+   "JavaScript",
+   "React",
+   "HTML/CSS",
+   "Git"
+  ],
+  "nice_to_have": [
+   "TypeScript",
+   "REST APIs",
+   "Teamwork"
+  ]
+ },
+ {
+  "id": 28,
+  "title": "Backend Developer (Node.js)",
+  "company": "ServerSide",
+  "role_family": "Web Development",
+  "required": [
+   "Node.js",
+   "JavaScript",
+   "REST APIs",
+   "MongoDB"
+  ],
+  "nice_to_have": [
+   "TypeScript",
+   "Docker",
+   "AWS"
+  ]
+ },
+ {
+  "id": 29,
+  "title": "Python Web Developer",
+  "company": "Djangoworks",
+  "role_family": "Web Development",
+  "required": [
+   "Python",
+   "Django",
+   "SQL",
+   "REST APIs",
+   "Git"
+  ],
+  "nice_to_have": [
+   "Docker",
+   "JavaScript",
+   "HTML/CSS"
+  ]
+ },
+ {
+  "id": 30,
+  "title": "DevOps Engineer (Junior)",
+  "company": "InfraCloud",
+  "role_family": "Cloud & DevOps",
+  "required": [
+   "Linux",
+   "Docker",
+   "CI/CD",
+   "Git",
+   "AWS"
+  ],
+  "nice_to_have": [
+   "Kubernetes",
+   "Python",
+   "Azure"
+  ]
+ },
+ {
+  "id": 31,
+  "title": "Cloud Support Engineer",
+  "company": "Skyline",
+  "role_family": "Cloud & DevOps",
+  "required": [
+   "AWS",
+   "Linux",
+   "Communication"
+  ],
+  "nice_to_have": [
+   "Python",
+   "Docker",
+   "Azure"
+  ]
+ },
+ {
+  "id": 32,
+  "title": "Site Reliability Intern",
+  "company": "Uptime Co",
+  "role_family": "Cloud & DevOps",
+  "required": [
+   "Linux",
+   "Python",
+   "Git",
+   "Docker"
+  ],
+  "nice_to_have": [
+   "Kubernetes",
+   "CI/CD",
+   "GCP"
+  ]
+ }
+]
