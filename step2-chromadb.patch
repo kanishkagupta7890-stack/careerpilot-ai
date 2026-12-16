@@ -1,0 +1,127 @@
+From 38e7837e85f9a07b97c7697814cf9edebae9ca47 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 16 Dec 2026 17:02:26 +0530
+Subject: [PATCH] Add ChromaDB job vector store and semantic search to /analyze
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_018FYG8TEvuvUHBCobAp24r4
+---
+ app/main.py        |  2 ++
+ app/semantic.py    | 11 +++++++++++
+ app/vectorstore.py | 45 +++++++++++++++++++++++++++++++++++++++++++++
+ tests/test_core.py | 12 ++++++++++++
+ 4 files changed, 70 insertions(+)
+ create mode 100644 app/vectorstore.py
+
+diff --git a/app/main.py b/app/main.py
+index 6358c1c..dfe0e9b 100644
+--- a/app/main.py
++++ b/app/main.py
+@@ -3,6 +3,7 @@ from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+ 
+ from .matcher import match_jobs, skill_gap
+ from .resume_parser import parse_resume, pdf_to_text
++from .vectorstore import search_jobs
+ 
+ app = FastAPI(title="CareerPilot AI", version="0.1.0")
+ 
+@@ -31,5 +32,6 @@ async def analyze(resume: UploadFile = File(...), target_family: str | None = Fo
+         "top_match_percent": matches[0]["match_percent"] if matches else 0,
+         "matching_jobs": [m for m in matches if m["match_percent"] >= 50],
+         "all_matches": matches,
++        "semantic_search": search_jobs(text, k=5, family=target_family or None),
+         "skills_to_improve": gaps,
+     }
+diff --git a/app/semantic.py b/app/semantic.py
+index 5ebe305..a91e9db 100644
+--- a/app/semantic.py
++++ b/app/semantic.py
+@@ -39,3 +39,14 @@ def similarities(resume_text: str, job_texts: list[str]) -> tuple[list[float], s
+         sims = cosine_similarity(m[0], m[1:])[0]
+         backend = "tfidf-fallback"
+     return [float(max(0.0, min(1.0, s))) for s in np.asarray(sims)], backend
++
++
++def embed(texts: list[str]) -> tuple[np.ndarray, str]:
++    """Fixed-size, L2-normalised embeddings. Falls back to hashed n-grams offline."""
++    model = _get_model()
++    if model is not None:
++        return np.asarray(model.encode(texts, normalize_embeddings=True)), MODEL_NAME
++    from sklearn.feature_extraction.text import HashingVectorizer
++    hv = HashingVectorizer(n_features=384, alternate_sign=False, norm="l2",
++                           stop_words="english", ngram_range=(1, 2))
++    return hv.transform(texts).toarray(), "hash-fallback"
+diff --git a/app/vectorstore.py b/app/vectorstore.py
+new file mode 100644
+index 0000000..81d79a9
+--- /dev/null
++++ b/app/vectorstore.py
+@@ -0,0 +1,45 @@
++"""Step 2.2 - ChromaDB vector store for job descriptions."""
++import re
++from pathlib import Path
++
++import chromadb
++
++from .matcher import load_jobs
++from .semantic import embed, job_text
++
++DB_PATH = str(Path(__file__).resolve().parent.parent / "chroma_db")
++
++
++def _collection(path: str = DB_PATH):
++    """One collection per embedding backend, so vectors of different models never mix."""
++    _, backend = embed(["probe"])
++    name = "jobs_" + re.sub(r"[^a-zA-Z0-9]+", "_", backend).strip("_")
++    client = chromadb.PersistentClient(path=path)
++    return client.get_or_create_collection(name, metadata={"hnsw:space": "cosine"})
++
++
++def index_jobs(jobs: list[dict] | None = None, path: str = DB_PATH) -> int:
++    jobs = jobs or load_jobs()
++    col = _collection(path)
++    texts = [job_text(j) for j in jobs]
++    vecs, _ = embed(texts)
++    col.upsert(
++        ids=[str(j["id"]) for j in jobs],
++        embeddings=vecs.tolist(),
++        documents=texts,
++        metadatas=[{"title": j["title"], "company": j["company"], "role_family": j["role_family"]} for j in jobs],
++    )
++    return len(jobs)
++
++
++def search_jobs(resume_text: str, k: int = 5, family: str | None = None, path: str = DB_PATH) -> list[dict]:
++    col = _collection(path)
++    if col.count() == 0:
++        index_jobs(path=path)
++    vec, _ = embed([resume_text])
++    res = col.query(query_embeddings=vec.tolist(), n_results=min(k, col.count()),
++                    where={"role_family": family} if family else None)
++    return [
++        {"id": int(i), **meta, "semantic_percent": round(100 * max(0.0, 1 - dist))}
++        for i, meta, dist in zip(res["ids"][0], res["metadatas"][0], res["distances"][0])
++    ]
+diff --git a/tests/test_core.py b/tests/test_core.py
+index a03f91a..b6bd77b 100644
+--- a/tests/test_core.py
++++ b/tests/test_core.py
+@@ -68,3 +68,15 @@ def test_semantic_blend():
+     ms = match_jobs(extract_skills(RESUME), "Data Science", resume_text=RESUME)
+     assert all("semantic_percent" in m and 0 <= m["match_percent"] <= 100 for m in ms)
+     assert ms[0]["title"] == "Junior Data Analyst"
++
++
++def test_vectorstore_search(tmp_path):
++    from app.vectorstore import index_jobs, search_jobs
++    p = str(tmp_path / "db")
++    assert index_jobs(path=p) == 8
++    hits = search_jobs(RESUME, k=3, path=p)
++    assert len(hits) == 3 and hits[0]["semantic_percent"] >= hits[-1]["semantic_percent"]
++    ds = search_jobs(RESUME, k=8, family="Data Science", path=p)
++    assert ds and all(h["role_family"] == "Data Science" for h in ds)
++    assert index_jobs(path=p) == 8  # upsert is idempotent
++    assert len(search_jobs(RESUME, k=20, path=p)) == 8
+-- 
+2.43.0
+
